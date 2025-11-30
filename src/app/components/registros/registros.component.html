@@ -1,0 +1,103 @@
+<div class="min-h-screen bg-gray-100 dark:bg-gray-900 font-display text-gray-800 dark:text-gray-200">
+  <div class="flex h-screen">
+    <!-- Sidebar -->
+    <aside class="w-20 bg-white dark:bg-gray-800 p-2 flex flex-col items-center space-y-6">
+      <div class="p-2 text-purple-600 dark:text-purple-500">
+        <span class="material-icons !text-4xl">security</span>
+      </div>
+      <nav class="flex flex-col items-center space-y-4">
+        <a title="Administración de Guardias"
+           href="#"
+           (click)="navigateTo($event, '/home')"
+           class="p-3 rounded-xl transition-colors"
+           [ngClass]="isActive('/home') ? 'bg-purple-100 dark:bg-purple-900/50 text-purple-600 dark:text-purple-400' : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'">
+          <span class="material-icons">shield</span>
+        </a>
+        <a title="Alertas"
+           href="#"
+           (click)="navigateTo($event, '/alertas')"
+           class="p-3 rounded-xl transition-colors"
+           [ngClass]="isActive('/alertas') ? 'bg-purple-100 dark:bg-purple-900/50 text-purple-600 dark:text-purple-400' : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'">
+          <span class="material-icons">notifications</span>
+        </a>
+        <a title="Registros"
+           href="#"
+           (click)="navigateTo($event, '/registros')"
+           class="p-3 rounded-xl transition-colors"
+           [ngClass]="isActive('/registros') ? 'bg-purple-100 dark:bg-purple-900/50 text-purple-600 dark:text-purple-400' : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'">
+          <span class="material-icons">person_add</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8 overflow-y-auto">
+      <div class="container mx-auto max-w-3xl">
+        <header class="mb-8">
+          <h1 class="text-4xl font-bold text-gray-900 dark:text-white">{{ uiText.pageTitle }}</h1>
+          <p class="text-gray-600 dark:text-gray-400 mt-1">{{ uiText.pageSubtitle }}</p>
+        </header>
+
+        <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl border border-gray-200 dark:border-gray-700">
+          <form id="register-form" class="space-y-6">
+            <!-- Image Uploader -->
+            <div class="flex flex-col items-center">
+              <button id="image-uploader" type="button" class="w-32 h-32 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center border-2 border-dashed border-gray-300 dark:border-gray-600 hover:border-purple-500 dark:hover:border-purple-500 hover:bg-purple-50 dark:hover:bg-gray-600 transition-colors">
+                <div id="image-preview" class="w-full h-full rounded-full bg-cover bg-center flex items-center justify-center text-gray-400 dark:text-gray-500">
+                  <span class="material-symbols-outlined" style="font-size: 48px;">photo_camera</span>
+                </div>
+              </button>
+              <span class="mt-4 text-sm text-gray-600 dark:text-gray-400">{{ uiText.uploadImageLabel }}</span>
+              <input type="file" id="image-input" accept="image/*" capture="environment" class="hidden">
+              <small id="image-error" class="error-message text-red-500 dark:text-red-400 text-xs mt-1 h-4"></small>
+            </div>
+
+            <!-- Form Fields -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="md:col-span-2">
+                <label for="nombre-completo" class="block text-sm font-medium text-gray-700 dark:text-gray-400 mb-1">{{ uiText.fullNameLabel }}</label>
+                <input id="nombre-completo" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-gray-100 focus:ring-purple-500 focus:border-purple-500" [placeholder]="uiText.fullNamePlaceholder" type="text"/>
+                <small id="nombre-error" class="error-message text-red-500 dark:text-red-400 text-xs mt-1 h-4"></small>
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-400 mb-1">{{ uiText.emailLabel }}</label>
+                <input id="email" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-gray-100 focus:ring-purple-500 focus:border-purple-500" [placeholder]="uiText.emailPlaceholder" type="email"/>
+                <small id="email-error" class="error-message text-red-500 dark:text-red-400 text-xs mt-1 h-4"></small>
+              </div>
+              <div>
+                <label for="area" class="block text-sm font-medium text-gray-700 dark:text-gray-400 mb-1">{{ uiText.areaLabel }}</label>
+                <select id="area" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-gray-100 focus:ring-purple-500 focus:border-purple-500">
+                  <option value="" disabled selected>{{ uiText.areaPlaceholder }}</option>
+                  <option value="Edificio A">Edificio A</option>
+                  <option value="Edificio B">Edificio B</option>
+                  <option value="Edificio C">Edificio C</option>
+                  <option value="Edificio D">Edificio D</option>
+                  <option value="Edificio E">Edificio E</option>
+                  <option value="Entrada principal">Entrada principal</option>
+                  <option value="Bodega">Bodega</option>
+                  <option value="Estacionamiento">Estacionamiento</option>
+                  <option value="Entrada trasera">Entrada trasera</option>
+                </select>
+                <small id="area-error" class="error-message text-red-500 dark:text-red-400 text-xs mt-1 h-4"></small>
+              </div>
+              <div class="md:col-span-2">
+                <label for="id-guardia" class="block text-sm font-medium text-gray-700 dark:text-gray-400 mb-1">{{ uiText.guardIdLabel }}</label>
+                <div class="flex items-center space-x-2">
+                  <input id="id-guardia" class="flex-grow w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-200 dark:bg-gray-700/50 text-gray-700 dark:text-gray-300" type="text" [value]="idGuardia" readonly/>
+                  <button type="button" (click)="setAndDisplayNewId()" class="px-4 py-2 text-sm font-medium text-gray-800 dark:text-gray-200 bg-gray-200 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600">{{ uiText.regenerateButton }}</button>
+                </div>
+              </div>
+            </div>
+            
+            <div class="pt-4">
+                <button class="w-full bg-purple-600 text-white py-3 rounded-lg font-semibold hover:bg-purple-700 transition-colors" type="submit">{{ uiText.registerButton }}</button>
+            </div>
+          </form>
+        </div>
+        
+        <!-- Status message and summary -->
+        <div id="status-message" class="status-message text-center mt-6"></div>
+        <div id="summary-card" class="summary-card mt-6 p-6 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700" style="display: none;"></div>
+      </div>
+    </main>
+  </div>
